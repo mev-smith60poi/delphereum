@@ -20,20 +20,46 @@ uses
   System.SysUtils;
 
 type
+  TChain = (
+    Mainnet,
+    Ropsten,
+    Rinkeby,
+    Kovan,
+    Ganache
+  );
+
+const
+  chainId: array[TChain] of Integer = (
+    1,   // Mainnet
+    3,   // Ropsten
+    4,   // Rinkeby
+    42,  // Kovan
+    5777 // Ganache
+  );
+
+type
   EWeb3 = class(Exception);
 
 type
   TWeb3 = record
     var
-      URL: string;
-    class function New(const aURL: string): TWeb3; static;
+      URL  : string;
+      Chain: TChain;
+    class function New(const aURL: string): TWeb3; overload; static;
+    class function New(const aURL: string; aChain: TChain): TWeb3; overload; static;
   end;
 
 implementation
 
 class function TWeb3.New(const aURL: string): TWeb3;
 begin
-  Result.URL := aURL;
+  Result := New(aURL, Mainnet);
+end;
+
+class function TWeb3.New(const aURL: string; aChain: TChain): TWeb3;
+begin
+  Result.URL   := aURL;
+  Result.Chain := aChain;
 end;
 
 end.
